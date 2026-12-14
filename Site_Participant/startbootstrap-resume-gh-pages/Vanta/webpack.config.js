@@ -1,6 +1,5 @@
 const fs = require('fs')
 const path = require('path')
-const webpack = require('webpack')
 // const util = require('util')
 
 const srcFiles = fs.readdirSync('./src')
@@ -19,6 +18,8 @@ for (let i = 0; i < srcFiles.length; i++) {
 }
 
 module.exports = {
+  mode: "production",
+  devServer: { host: "127.0.0.1", port: 8080, static: __dirname, devMiddleware: { publicPath: "/" } },
   entry: entries,
   // watch: true,
   output: {
@@ -30,13 +31,10 @@ module.exports = {
   },
   module: {
     rules: [
-      { test: /\.(glsl|frag|vert)$/, use: ['raw-loader', 'glslify-loader'], exclude: /node_modules/ },
+      { test: /\.(glsl|frag|vert)$/, type: 'asset/source', exclude: /node_modules/ },
     ],
   },
   optimization: {
     minimize: true
   },
-  plugins: [
-    new webpack.optimize.ModuleConcatenationPlugin(),
-  ]
 }

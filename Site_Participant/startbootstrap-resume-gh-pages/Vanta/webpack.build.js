@@ -9,9 +9,9 @@ let fileList = [];
 for (let i in webpackConfig.entry) fileList.push(i);
 function compilerCallback (err, stats) {
   console.log(timeStr() + " Building " + fileList.join(', '))
-  if (stats.compilation.errors && stats.compilation.errors.length) {
-    console.log('COMPILATION ERROR')
-    console.log(stats.compilation.errors)
+  if (err || !stats || stats.hasErrors()) {
+    console.error(err || stats.toString({ all: false, errors: true }))
+    if (process.argv[2] !== 'watch') process.exitCode = 1
   }
 }
 
