@@ -31,6 +31,6 @@
     "raw-loader": "^0.5.1",
     "webpack": "^4.39.3",
     "webpack-cli": "^3.3.5",
-    "webpack-dev-server": "^3.8.0"
+    "webpack-dev-server": "^6.2.1"
   }
 }
